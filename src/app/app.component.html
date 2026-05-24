@@ -1,0 +1,101 @@
+<div class="page-container">
+
+  <div class="quotation-wrapper">
+
+    <div class="quotation-header">
+      <h1 class="quotation-title">
+        Cotação do Dólar
+      </h1>
+
+      <div class="quotation-value">
+        {{ cotacao?.preco | currency: 'USD':'symbol':'1.2-2' }}
+      </div>
+    </div>
+
+    <div class="card shadow-lg border-0 quotation-card">
+      <div class="card-body p-4">
+        <h3 class="mb-4 text-center form-title">
+          Consulta de Cotação por Período
+        </h3>
+
+        <div class="row g-4 align-items-end">
+          <div class="col-lg-4 col-md-12">
+            <label class="form-label label-field" for="dataInicial">Data inicial</label>
+            <input id="dataInicial" type="date" name="dataInicial" class="form-control custom-input"
+                   [(ngModel)]="dataInicial" [max]="today">
+          </div>
+
+          <div class="col-lg-4 col-md-12">
+            <label class="form-label label-field" for="dataFinal">Data final</label>
+            <input id="dataFinal" type="date" name="dataFinal" class="form-control custom-input"
+                   [(ngModel)]="dataFinal" [max]="today">
+          </div>
+
+          <div class="col-lg-2 col-md-12 d-grid">
+            <button mat-raised-button color="primary" type="button" class="btn btn-primary btn-search"
+                    (click)="getCotacaoPorPeriodo()"
+                    [disabled]="!canSubmit() || validateDate()">
+              Pesquisar
+            </button>
+          </div>
+
+          <div class="col-lg-2 col-md-12 d-grid">
+            <button type="button" class="btn btn-danger btn-clear" (click)="clearFilter()">
+              Limpar
+            </button>
+          </div>
+
+        </div>
+
+        <div class="text-danger mt-1" *ngIf="validateDate()">
+          Data inicial tem que ser menor que a data final
+        </div>
+
+      </div>
+
+      <div class="quotation-empty" *ngIf="!cotacoes.length">
+        <span>Não foram encontrados cotações</span>
+      </div>
+
+      <div *ngIf="cotacoes.length" class="table-margin">
+        <table class="w-100">
+          <thead class="table-header">
+          <tr>
+            <th>
+              Preço
+            </th>
+            <th>
+              Diferença
+            </th>
+            <th>
+              Data
+            </th>
+            <th>
+              Hora
+            </th>
+          </tr>
+          </thead>
+          <tbody class="table-body">
+          <tr *ngFor="let c of cotacoes">
+            <th>
+              {{ c.preco | currency: 'USD':'symbol':'1.2-2' }}
+            </th>
+            <th>
+              {{ c.diferenca | currency: 'USD':'symbol':'1.2-2' }}
+            </th>
+            <th>
+              {{ c?.data }}
+            </th>
+            <th>
+              {{ c.hora }}
+            </th>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
