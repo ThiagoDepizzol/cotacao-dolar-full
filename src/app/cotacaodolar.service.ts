@@ -19,4 +19,11 @@ export class CotacaoDolarService {
   ): Observable<Cotacao[]> {
     return this.http.get<Cotacao[]>(`${this.apiServerUrl}/moeda/${dataInicial}&${dataFinal}`);
   }
+
+  public getCotacoesMenoresAtual(
+    dataInicial: string,
+    dataFinal: string
+  ): Observable<Cotacao[]> {
+    return this.http.get<Cotacao[]>(`${this.apiServerUrl}/moeda/menor-atual/${dataInicial}&${dataFinal}`);
+  }
 }

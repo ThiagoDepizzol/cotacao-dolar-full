@@ -18,7 +18,23 @@
           Consulta de Cotação por Período
         </h3>
 
-        <div class="row g-4 align-items-end">
+        <div class="mb-2">
+          <h4 class="title-filter-type quote-type-title">
+            Tipo da cotação
+          </h4>
+        </div>
+
+        <div class="quote-buttons">
+          <button [ngClass]=" fullQuotation ? 'btn-selected' : 'btn-not-selected'" class="quote-btn active" type="button" (click)="fullQuote()">
+            Todas cotações
+          </button>
+
+          <button [ngClass]=" partialQuotation ? 'btn-selected' : 'btn-not-selected'" class="quote-btn" type="button"  (click)="lowerQuotationThanCurrentQuotation()">
+            Cotações menores que a atual
+          </button>
+        </div>
+
+        <div class="row mt-3 g-4 align-items-end">
           <div class="col-lg-4 col-md-12">
             <label class="form-label label-field" for="dataInicial">Data inicial</label>
             <input id="dataInicial" type="date" name="dataInicial" class="form-control custom-input"
@@ -33,7 +49,7 @@
 
           <div class="col-lg-2 col-md-12 d-grid">
             <button mat-raised-button color="primary" type="button" class="btn btn-primary btn-search"
-                    (click)="getCotacaoPorPeriodo()"
+                    (click)="getCotacao()"
                     [disabled]="!canSubmit() || validateDate()">
               Pesquisar
             </button>

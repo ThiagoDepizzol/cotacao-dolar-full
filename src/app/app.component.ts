@@ -17,6 +17,8 @@ export class AppComponent implements OnInit {
   dataInicial?: string;
   dataFinal?: string;
 
+  fullQuotation: boolean = true;
+  partialQuotation: boolean = false;
 
   constructor(
     private cotacaoDolarService: CotacaoDolarService,
@@ -67,6 +69,28 @@ export class AppComponent implements OnInit {
     return false;
   }
 
+  fullQuote(): void {
+    this.fullQuotation = true;
+    this.partialQuotation = false;
+
+    this.cotacoes = []
+  }
+
+  lowerQuotationThanCurrentQuotation(): void {
+    this.fullQuotation = false;
+    this.partialQuotation = true;
+
+    this.cotacoes = []
+  }
+
+  getCotacao(): void {
+    if (this.fullQuotation) {
+      this.getCotacaoPorPeriodo()
+    } else {
+      this.loadCotacaoMenorAtual()
+    }
+  }
+
   getCotacaoPorPeriodo(): void {
 
     const dataInicial: string = this.dateFormat.transform(this.dataInicial, "MM-dd-yyyy") || '';
@@ -74,7 +98,7 @@ export class AppComponent implements OnInit {
 
     if (dataInicial && dataFinal) {
       this.cotacaoDolarService.getCotacaoPorPeriodoFront(dataInicial, dataFinal)
-        .subscribe(cotacoes => this.cotacoes = cotacoes.map(c => {
+        .subscribe(cotacoes => this.cotacoes = cotacoes?.map(c => {
 
           c.diferenca = (c?.preco ?? 0) - (this.cotacao?.preco ?? 0);
 
@@ -88,6 +112,21 @@ export class AppComponent implements OnInit {
 
     this.dataInicial = ''
     this.dataFinal = ''
+  }
+
+  loadCotacaoMenorAtual(): void {
+    const dataInicial: string = this.dateFormat.transform(this.dataInicial, "MM-dd-yyyy") || '';
+    const dataFinal: string = this.dateFormat.transform(this.dataFinal, "MM-dd-yyyy") || '';
+
+    if (dataInicial && dataFinal) {
+      this.cotacaoDolarService.getCotacoesMenoresAtual(dataInicial, dataFinal)
+        .subscribe(cotacoes => this.cotacoes = cotacoes?.map(c => {
+
+          c.diferenca = (c?.preco ?? 0) - (this.cotacao?.preco ?? 0);
+
+          return c;
+        }))
+    }
   }
 
 }
